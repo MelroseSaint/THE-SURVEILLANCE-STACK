@@ -1,0 +1,40 @@
+# Freebuff desktop app cache (ephemeral, never part of the dossier)
+/.freebuff/
+desktop.db
+desktop.db-shm
+desktop.db-wal
+
+# Operating-system noise
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+._*
+
+# Editor / IDE metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup, scratch, and merge artefacts
+*.bak
+*.tmp
+*.orig
+*.rej
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output (not used today, but reserve in case a future tooling layer is added)
+dist/
+build/
+out/
+
+# Local environment overrides
+.env
+.env.local

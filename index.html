@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Surveillance Stack — Contracts, Cameras, and the Loopholes They Hide</title>
+<meta name="description" content="An investigative dossier on the public-private surveillance infrastructure: Flock Safety, Axon, Palantir, Clearview AI, Ring, Motorola Solutions, L3Harris, Anduril, and the unmarked contracts that wire them together." />
+<meta name="theme-color" content="#0c0c0e" />
+<meta name="color-scheme" content="dark" />
+<meta name="application-name" content="The Surveillance Stack" />
+<meta property="og:title" content="The Surveillance Stack — Contracts, Cameras, and the Loopholes They Hide" />
+<meta property="og:description" content="A sourced dossier on Flock Safety, Axon, Palantir, Clearview AI, Ring, Motorola, L3Harris, Anduril and the public-private surveillance architecture they share with American policing and federal enforcement." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
+<script id="schemaDoc" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Surveillance Stack — Contracts, Cameras, and the Loopholes They Hide",
+  "description": "An investigative dossier on the public-private surveillance infrastructure: Flock Safety, Axon, Palantir, Clearview AI, Ring, Motorola Solutions, L3Harris, Anduril, and the unmarked contracts that wire them together.",
+  "inLanguage": "en-US",
+  "datePublished": "2026-07-20",
+  "dateModified": "2026-07-20"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+
+/* skip-to-content link (off-screen until focused) */
+.skip-link{
+  position:absolute;left:0;top:-100px;
+  background:#BA1C21;color:#fff;
+  padding:10px 16px;z-index:300;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.14em;
+  border-bottom:none;
+  transition:top .15s ease;
+}
+.skip-link:focus,.skip-link:focus-visible{top:0}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{
+  background:#0c0c0e;
+  color:#e8e4dd;
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:17px;
+  line-height:1.65;
+  font-weight:400;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%,rgba(186,28,33,.06),transparent 60%),
+    radial-gradient(900px 700px at 0% 110%,rgba(186,28,33,.04),transparent 60%);
+  background-attachment:fixed;
+}
+img,svg{display:block;max-width:100%}
+a{color:#e8e4dd;text-decoration:none;border-bottom:1px solid rgba(186,28,33,.4);transition:all .2s}
+a:hover{color:#BA1C21;border-bottom-color:#BA1C21}
+:focus-visible{outline:2px solid #BA1C21;outline-offset:3px;border-radius:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+/* Per-section typography is delivered through section-level rules;
+   page-wide utility classes intentionally omitted. */
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container{max-width:1140px;margin:0 auto;padding:0 32px}
+.container-narrow{max-width:780px;margin:0 auto;padding:0 32px}
+section{position:relative;padding:120px 0}
+section + section{border-top:1px solid #1f1f22}
+
+/* ============================================================
+   TOP NAV
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(12,12,14,.85);
+  backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  border-bottom:1px solid #1f1f22;
+  transition:padding .3s;
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px;max-width:1280px;margin:0 auto;
+}
+.brand{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:18px;letter-spacing:-.01em;color:#e8e4dd;
+  border-bottom:none;
+}
+.brand .dot{display:inline-block;width:6px;height:6px;background:#BA1C21;border-radius:50%;
+  margin:0 8px 4px;vertical-align:middle;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.nav-links{display:flex;gap:28px;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.nav-links a{color:#9a9590;border-bottom:none}
+.nav-links a:hover{color:#BA1C21}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding:160px 0 100px;
+  position:relative;
+  border-bottom:1px solid #1f1f22;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:
+    linear-gradient(transparent 95%,rgba(232,228,221,.04) 95%),
+    linear-gradient(90deg,transparent 95%,rgba(232,228,221,.04) 95%);
+  background-size:48px 48px;
+  pointer-events:none;
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+}
+.hero-tag{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:#BA1C21;display:flex;align-items:center;gap:14px;
+  margin-bottom:32px;
+}
+.hero-tag::before{content:"";width:32px;height:1px;background:#BA1C21}
+.hero h1{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(44px,7vw,96px);
+  line-height:.96;letter-spacing:-.02em;
+  margin-bottom:32px;max-width:14ch;
+}
+.hero h1 em{font-style:italic;color:#BA1C21;font-weight:700}
+.hero-lede{
+  font-family:'Source Serif 4',serif;font-weight:400;
+  font-size:clamp(18px,1.6vw,22px);
+  line-height:1.55;max-width:62ch;color:#cbc6be;
+  margin-bottom:52px;
+}
+.hero-byline{
+  display:flex;flex-wrap:wrap;gap:36px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.18em;color:#807a72;
+  padding-top:28px;border-top:1px solid #1f1f22;
+}
+.hero-byline strong{color:#9a9590;font-weight:500;margin-right:10px}
+
+/* STAT BAR */
+.statbar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-top:1px solid #1f1f22;border-bottom:1px solid #1f1f22;
+  background:#101012;
+}
+.stat{
+  padding:36px 28px;border-right:1px solid #1f1f22;
+  position:relative;
+}
+.stat:last-child{border-right:none}
+.stat-label{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.18em;color:#807a72;
+  margin-bottom:14px;line-height:1.4;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;
+  color:#e8e4dd;line-height:1;
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum";
+  min-width:0;
+}
+.stat-num .unit{font-size:.5em;color:#9a9590;font-weight:400;margin-left:2px}
+.stat-context{font-size:13px;color:#9a9590;margin-top:10px;line-height:1.5}
+@media(max-width:880px){.statbar{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:none}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid #1f1f22}}
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.section-head{margin-bottom:64px;max-width:62ch}
+.section-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.22em;color:#BA1C21;
+  margin-bottom:18px;display:flex;align-items:center;gap:14px;
+}
+.section-eyebrow::before{content:"";width:24px;height:1px;background:#BA1C21}
+.section-eyebrow.light{color:#c89b3c}
+.section-eyebrow.light::before{background:#c89b3c}
+h2.section-title{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(34px,4.5vw,60px);
+  line-height:1.02;letter-spacing:-.02em;
+  margin-bottom:24px;
+}
+h2.section-title em{font-style:italic;color:#BA1C21}
+.section-lede{font-size:18px;line-height:1.6;color:#cbc6be}
+
+/* ============================================================
+   INTRO / THE LOOPHOLE
+   ============================================================ */
+.loophole-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}
+@media(max-width:960px){.loophole-grid{grid-template-columns:1fr;gap:48px}}
+.loophole-prose p{margin-bottom:22px;font-size:18px;line-height:1.7}
+.loophole-prose p:first-of-type::first-letter{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:82px;float:left;line-height:.82;
+  margin:6px 14px -8px -2px;color:#BA1C21;
+}
+.callout{
+  background:#131316;border:1px solid #26262a;
+  padding:32px 36px;position:relative;
+  border-left:3px solid #BA1C21;
+  margin-bottom:24px;
+}
+.loophole-side{display:flex;flex-direction:column}
+.callout-label{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.2em;color:#BA1C21;
+  margin-bottom:14px;
+}
+.callout-body{font-size:15.5px;line-height:1.65;color:#cbc6be}
+.callout-body strong{color:#e8e4dd}
+
+/* REDACTED CITATIONS */
+.redact{
+  position:relative;border-bottom:1px dashed rgba(186,28,33,.5);
+  cursor:help;color:inherit;transition:all .25s;
+}
+.redact::before{
+  content:attr(data-source);
+  position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);
+  background:#BA1C21;color:#fff;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 12px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+  z-index:10;border-radius:1px;
+}
+.redact:hover{color:#BA1C21}
+.redact:hover::before{opacity:1}
+
+/* ============================================================
+   COMPANIES DOSSIER
+   ============================================================ */
+.cat{margin-bottom:120px}
+.cat:last-child{margin-bottom:0}
+.cat-header{
+  display:flex;align-items:baseline;gap:32px;flex-wrap:wrap;
+  padding-bottom:28px;border-bottom:1px solid #1f1f22;
+  margin-bottom:48px;
+}
+.cat-num{
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+  color:#BA1C21;letter-spacing:.16em;
+}
+.cat-title{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(28px,3.3vw,42px);letter-spacing:-.02em;
+}
+.cat-blurb{color:#9a9590;font-size:14.5px;max-width:42ch}
+
+.company-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1px;background:#1f1f22;border:1px solid #1f1f22}
+.company{
+  background:#0c0c0e;padding:36px 32px;
+  display:flex;flex-direction:column;position:relative;
+  transition:background .3s;
+}
+.company:hover{background:#101013}
+.company-cat{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  text-transform:uppercase;letter-spacing:.2em;color:#BA1C21;
+  margin-bottom:14px;
+}
+.company-name{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:28px;line-height:1.1;letter-spacing:-.01em;
+  margin-bottom:8px;
+}
+.company-sub{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#807a72;margin-bottom:24px;letter-spacing:.04em}
+.company-meta{
+  display:grid;grid-template-columns:auto 1fr;gap:8px 16px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:28px;padding-bottom:24px;
+  border-bottom:1px solid #1f1f22;
+}
+.company-meta dt{color:#807a72}
+.company-meta dd{color:#9a9590;text-align:right}
+.company-body{font-size:15px;line-height:1.62;color:#cbc6be;flex:1;margin-bottom:24px}
+.company-body p + p{margin-top:14px}
+.company-claims{margin-top:auto}
+.company-claims div{
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  color:#c89b3c;padding:8px 0;border-top:1px solid #1f1f22;
+  line-height:1.5;letter-spacing:.02em;
+}
+.company-claims div::before{content:"▸ ";color:#BA1C21}
+.company-claims div strong{color:#e8e4dd;font-weight:500}
+
+/* ============================================================
+   COMMON PRACTICES
+   ============================================================ */
+.practice-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid #1f1f22;background:#1f1f22}
+@media(max-width:760px){.practice-list{grid-template-columns:1fr}}
+.practice{
+  background:#0c0c0e;padding:36px 32px;
+  border-bottom:1px solid #1f1f22;
+  position:relative;
+  transition:background .3s;
+}
+.practice:hover{background:#111114}
+.practice-num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:#BA1C21;letter-spacing:.2em;margin-bottom:18px;
+}
+.practice h3{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:24px;line-height:1.15;margin-bottom:14px;
+  letter-spacing:-.01em;
+}
+.practice p{font-size:15px;line-height:1.6;color:#cbc6be}
+.practice-tags{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+.practice-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:#807a72;
+  padding:5px 10px;border:1px solid #26262a;
+}
+
+/* ============================================================
+   HUMAN IMPACT
+   ============================================================ */
+.impact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:760px){.impact-grid{grid-template-columns:1fr}}
+.impact{
+  background:#131316;border:1px solid #26262a;
+  padding:32px;border-left:3px solid #BA1C21;
+  position:relative;
+}
+.impact-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:18px;flex-wrap:wrap;gap:8px;
+}
+.impact-id{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:#807a72;letter-spacing:.16em;text-transform:uppercase;
+}
+.impact-source{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  color:#BA1C21;letter-spacing:.14em;text-transform:uppercase;
+}
+.impact h3{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:22px;line-height:1.18;margin-bottom:14px;
+  letter-spacing:-.01em;
+}
+.impact p{font-size:15px;line-height:1.6;color:#cbc6be}
+.impact p + p{margin-top:14px}
+
+/* ============================================================
+   LEGAL FRAMEWORK
+   ============================================================ */
+.law-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1f1f22;border:1px solid #1f1f22}
+@media(max-width:960px){.law-grid{grid-template-columns:1fr}}
+.law{
+  background:#0c0c0e;padding:36px 32px;display:flex;flex-direction:column;
+  transition:background .3s;
+}
+.law:hover{background:#111114}
+.law-cite{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:#c89b3c;letter-spacing:.16em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.law h3{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:24px;line-height:1.15;margin-bottom:14px;
+  letter-spacing:-.01em;
+}
+.law-body{font-size:14.5px;line-height:1.6;color:#cbc6be;flex:1}
+.law-body strong{color:#e8e4dd}
+.law-status{
+  margin-top:24px;padding-top:20px;border-top:1px solid #1f1f22;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:#807a72;letter-spacing:.1em;text-transform:uppercase;
+}
+.law-status.violated{color:#BA1C21}
+.law-status.unsettled{color:#c89b3c}
+.law-status::before{content:"STATUS / ";color:#807a72}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline{position:relative;padding-left:60px}
+.timeline::before{
+  content:"";position:absolute;left:14px;top:6px;bottom:6px;
+  width:1px;background:#26262a;
+}
+.tl-item{position:relative;padding-bottom:48px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-54px;top:8px;
+  width:11px;height:11px;background:#BA1C21;
+  border-radius:50%;border:2px solid #0c0c0e;
+}
+.tl-date{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:#BA1C21;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;
+}
+.tl-title{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:22px;line-height:1.18;margin-bottom:10px;letter-spacing:-.01em;
+}
+.tl-body{font-size:15px;line-height:1.6;color:#cbc6be}
+.tl-tag{
+  display:inline-block;font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;color:#9a9590;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 9px;border:1px solid #26262a;margin-top:12px;margin-right:6px;
+}
+
+/* ============================================================
+   FOIA GENERATOR
+   ============================================================ */
+.foia{
+  background:#131316;border:1px solid #26262a;
+  padding:48px;margin-top:48px;
+}
+.foia-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:880px){.foia{}.foia-grid{grid-template-columns:1fr;gap:36px} }
+.foia h3{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:28px;line-height:1.18;letter-spacing:-.01em;
+  margin-bottom:18px;
+}
+.foia p{font-size:15.5px;line-height:1.6;color:#cbc6be;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field label{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  text-transform:uppercase;letter-spacing:.16em;color:#9a9590;
+}
+.field input,.field select,.field textarea{
+  background:#0c0c0e;border:1px solid #26262a;color:#e8e4dd;
+  padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:13px;
+  outline:none;transition:border-color .2s;
+  width:100%;border-radius:2px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#BA1C21}
+.field textarea{min-height:120px;resize:vertical;line-height:1.6}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#BA1C21;color:#fff;
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  text-transform:uppercase;letter-spacing:.14em;
+  padding:14px 22px;transition:background .2s;
+  border-bottom:none;
+}
+.btn:hover{background:#9a171c;color:#fff}
+.btn.secondary{background:transparent;color:#e8e4dd;border:1px solid #404045}
+.btn.secondary:hover{background:#1a1a1d;color:#e8e4dd}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.output{
+  background:#0c0c0e;border:1px solid #26262a;
+  padding:24px;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  line-height:1.7;color:#cbc6be;white-space:pre-wrap;
+  margin-top:24px;max-height:480px;overflow:auto;
+  display:none;border-left:3px solid #BA1C21;
+}
+.output.visible{display:block}
+.output-actions{display:none;gap:10px;margin-top:14px}
+.output-actions.visible{display:flex}
+
+/* ============================================================
+   THE PATTERN (DICTATORSHIP PARALLEL)
+   ============================================================ */
+.parallel-grid{
+  display:grid;
+  border:1px solid #1f1f22;background:#1f1f22;
+  margin-bottom:56px;
+}
+.parallel-head{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:#101012;border-bottom:1px solid #26262a;
+}
+.parallel-head-l,.parallel-head-r{
+  padding:18px 28px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:#9a9590;
+}
+.parallel-head-r{border-left:1px solid #1f1f22;color:#BA1C21}
+.parallel-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:#0c0c0e;border-bottom:1px solid #1f1f22;
+}
+.parallel-row:last-child{border-bottom:none}
+.parallel-l,.parallel-r{
+  padding:24px 28px;
+  font-size:15px;line-height:1.55;color:#cbc6be;
+}
+.parallel-r{border-left:1px solid #1f1f22;color:#e8e4dd}
+@media(max-width:760px){
+  .parallel-head,.parallel-row{grid-template-columns:1fr}
+  .parallel-r{border-left:none;border-top:1px solid #1f1f22}
+}
+.conclusion{
+  background:#131316;border:1px solid #26262a;
+  padding:40px 44px;border-left:3px solid #BA1C21;
+}
+@media(max-width:760px){.conclusion{padding:28px 24px}}
+.conclusion-label{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.2em;color:#BA1C21;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.conclusion-body p{font-size:17px;line-height:1.7;color:#cbc6be;margin-bottom:16px}
+.conclusion-body p:last-child{margin-bottom:0}
+.conclusion-body em{font-style:italic;color:#e8e4dd;font-weight:600}
+
+/* ============================================================
+   TAKE ACTION
+   ============================================================ */
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:880px){.action-grid{grid-template-columns:1fr}}
+.action{
+  background:#131316;border:1px solid #26262a;padding:32px;
+  transition:transform .2s,border-color .2s;display:flex;flex-direction:column;
+}
+.action:hover{transform:translateY(-3px);border-color:#BA1C21}
+.action-num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:#BA1C21;letter-spacing:.2em;margin-bottom:18px;
+}
+.action h3{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:22px;line-height:1.18;margin-bottom:14px;letter-spacing:-.01em;
+}
+.action p{font-size:14.5px;line-height:1.6;color:#cbc6be;flex:1;margin-bottom:20px}
+.action .btn{margin-top:auto;align-self:flex-start}
+
+/* ============================================================
+   ORG LIST
+   ============================================================ */
+.orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#1f1f22;border:1px solid #1f1f22;margin-top:32px}
+.org{
+  background:#0c0c0e;padding:22px 24px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;
+}
+.org .name{font-weight:700;color:#e8e4dd;font-family:'Playfair Display',serif;font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
+.org .focus{color:#9a9590;font-size:11.5px;text-transform:uppercase;letter-spacing:.16em}
+
+/* ============================================================
+   FOOTER / SOURCES
+   ============================================================ */
+footer{
+  padding:80px 0 60px;border-top:1px solid #1f1f22;
+  background:#08080a;font-size:13px;color:#807a72;
+}
+.foot-cols{display:grid;grid-template-columns:2fr 3fr;gap:64px;margin-bottom:48px}
+@media(max-width:760px){.foot-cols{grid-template-columns:1fr;gap:36px}}
+.foot-brand{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:24px;color:#e8e4dd;margin-bottom:14px;letter-spacing:-.01em;
+}
+.foot-tag{font-style:italic;font-size:14px;line-height:1.6;color:#9a9590;max-width:34ch}
+.sources h4{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.18em;color:#9a9590;
+  margin-bottom:18px;font-weight:500;
+}
+.sources-list{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px;
+  font-size:13px;
+  list-style:none;
+}
+.sources-list li{
+  border-bottom:none;
+}
+.sources-list a{
+  color:#cbc6be;border-bottom:1px solid #26262a;font-size:13px;
+  display:inline-block;padding-bottom:2px;
+}
+.sources-list a:hover{color:#BA1C21;border-bottom-color:#BA1C21}
+.copy{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.16em;
+  padding-top:32px;border-top:1px solid #1f1f22;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0c0c0e}
+::-webkit-scrollbar-thumb{background:#26262a}
+::-webkit-scrollbar-thumb:hover{background:#BA1C21}
+::selection{background:#BA1C21;color:#fff}
+
+/* Honor the user's reduced-motion preference (a11y):
+   flatten animations and reveal-on-scroll opacity shifts. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     SKIP LINK (a11y)
+     ============================================================ -->
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="#top">THE SURVEILLANCE STACK<span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="#loophole">The Loophole</a>
+      <a href="#dossier">The Dossier</a>
+      <a href="#impact">Impact</a>
+      <a href="#legal">Law</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#practices">Practices</a>
+      <a href="#pattern">Pattern</a>
+      <a href="#foia">Tool</a>
+      <a href="#action">Act</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<div class="hero" id="top">
+  <div class="container">
+    <div class="hero-tag reveal">Investigative Dossier · Vol. 01 · Open for public review</div>
+    <h1 class="reveal">The cameras <em>don't blink</em>.<br/>Neither do the contracts.</h1>
+    <p class="hero-lede reveal">
+      A small group of private companies now runs the camera networks, license-plate readers, drone sensors, biometric databases, and AI report writers used by American police and federal immigration agents. Most of the contracts are public. Most of the searches on the data they produce are not. This is an attempt to put both halves of that sentence in the same document.
+    </p>
+    <div class="hero-byline reveal">
+      <span><strong>Subject</strong>Public–private surveillance infrastructure in the United States</span>
+      <span><strong>Scope</strong>Nine firms, four federal agencies, hundreds of municipal police departments</span>
+      <span><strong>Method</strong>FOIA disclosures, court filings, internal audit logs, financial filings, peer-reviewed studies</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STAT BAR
+     ============================================================ -->
+<div class="statbar" aria-label="Scale of the surveillance infrastructure, at a glance">
+  <div class="stat reveal">
+    <div class="stat-label">Vehicle scans / month<br/>Flock Safety ALPR network</div>
+    <div class="stat-num" data-count="20000000000" data-suffix="+" aria-label="Over 20 billion">0</div>
+    <div class="stat-context">An audit log for <span class="redact" data-source="EFF · 2025 ATLAS REPORT">every plate</span> in 49 states.</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-label">Faceprints scraped<br/>Clearview AI database</div>
+    <div class="stat-num" data-count="30000000000" data-suffix="+" aria-label="Over 30 billion">0</div>
+    <div class="stat-context">Pulled from Facebook, Venmo, YouTube and the open web.</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-label">Police departments partnered<br/>with Amazon Ring</div>
+    <div class="stat-num" data-count="2600" data-suffix="" aria-label="Over 2,600">0</div>
+    <div class="stat-context">Each one gets a backdoor request channel and a heat map.</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-label">Estimated Flock cameras<br/>U.S. deployment</div>
+    <div class="stat-num" data-count="90000" data-suffix="+" aria-label="Over 90,000">0</div>
+    <div class="stat-context">Most residents were never told they were installed.</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     THE LOOPHOLE
+     ============================================================ -->
+<section id="loophole" aria-labelledby="title-loophole">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">01 · The Doctrine</div>
+      <h2 class="section-title" id="title-loophole">"If a private company collects it, <em>we don't need a warrant.</em>"</h2>
+      <p class="section-lede">
+        The Fourth Amendment requires the government to get a warrant before a search. It does not, on its face, regulate what companies do with the same records on their own servers. Over the last decade, law enforcement has quietly routed around the warrant requirement by buying — or simply querying — databases built by private firms.
+      </p>
+    </div>
+
+    <div class="loophole-grid">
+      <div class="loophole-prose reveal">
+        <p>
+          For most of the twentieth century, the question of who owns a record was the question of who owned a search. If you handed your diary to a bank for safekeeping, the police still needed a warrant to read it. In 1979 the Supreme Court drew a sharp line: <span class="redact" data-source="SMITH v. MARYLAND · 1979">third-party doctrine</span> said that information voluntarily shared with a third party — a phone number, a bank deposit — was unprotected.
+        </p>
+        <p>
+          Then came cell phones. Then came the cloud. Then came a market for repackaging the same data <em>by the billion</em>, so that officers could pause on the courthouse step, pull out a tablet, and ask a server in Virginia who passed a given intersection on a given afternoon — without saying a word to a judge. In <span class="redact" data-source="CARPENTER v. UNITED STATES · 2018">Carpenter v. United States</span>, the Court drew the line back toward a warrant. The industry responded not by erasing the loopholes but by cloning the business model — and selling it to police, ICE, and the Pentagon under contract.
+        </p>
+        <p>
+          That is the structure this dossier is about. Not one bad product, or one bad company, but a stack of products that does, collectively, what no one of them could legally do alone. Private surrogacy. Algorithmic policing. Warrantless data brokering. The language is dry for a reason — the work is deliberately gray.
+        </p>
+      </div>
+
+      <div class="loophole-side reveal">
+        <div class="callout">
+          <div class="callout-label">The Stack, in One Sentence</div>
+          <div class="callout-body">
+            A camera or sensor captures the raw signal. A vendor stores it indefinitely on a private server. A police officer, ICE agent, or sheriff's deputy queries it through a web portal — a single search covering <strong>83,000+ cameras across 5,000+ communities</strong> in a single keystroke. The warrant requirement never reappears.
+          </div>
+        </div>
+        <div class="callout">
+          <div class="callout-label">Why FOIA Isn't Enough</div>
+          <div class="callout-body">
+            When a government agency buys your records from a third party, traditional Freedom of Information Act requests often cannot reach them. Many of the firms below have actively required <span class="redact" data-source="ACLU · SHEDDING LIGHT ON SECRET SURVEILLANCE">lawsuits, sealed settlements, and state-level sunshine statutes</span> before any audit logs were disclosed. Where FOIA is failing, <strong>state public records laws, court orders, and internal whistle-blowers</strong> are doing the work — slowly, and usually after the fact.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     THE DOSSIER
+     ============================================================ -->
+<section id="dossier" aria-labelledby="title-dossier">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">02 · The Companies</div>
+      <h2 class="section-title" id="title-dossier">Nine firms. One architecture. <em>No single point of failure.</em></h2>
+      <p class="section-lede">
+        Each section below profiles a company by what it actually does in this stack, not by self-promotional tagline. They are grouped by the layer they operate in, because the legal questions and the harms differ by layer.
+      </p>
+    </div>
+
+    <!-- CAT 1: VISUAL DATA -->
+    <div class="cat">
+      <div class="cat-header reveal">
+        <div class="cat-num">I</div>
+        <div class="cat-title">Visual Data Capture</div>
+        <div class="cat-blurb">Cameras, plate-readers, and doorbells that build the input dataset.</div>
+      </div>
+      <div class="company-grid">
+
+        <article class="company reveal">
+          <div class="company-cat">Camera Network · ALPR</div>
+          <h3 class="company-name">Flock Safety</h3>
+          <div class="company-sub">Atlanta, GA · Founded 2017 · CEO Garrett Langley</div>
+          <div class="company-body">
+            <p>The US's largest private license-plate-reader network and the centerpiece of a cross-jurisdictional search system. A single officer query reaches cameras in thousands of other departments. <span class="redact" data-source="EFF INVESTIGATION · 2025">EFF documentation</span> shows the network has been used to racially target Romani travelers, surveil "No Kings" and animal-rights protesters, and stitch together a multi-state search to identify someone seeking abortion care across state lines.</p>
+            <p>The company has been recorded telling city councils in <span class="redact" data-source="ACLU OF WISCONSIN · APR 2026">Oshkosh, Wisconsin</span> that the network does not produce heat maps — and the network has been documented producing heat maps.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Product</dt><dd>Falcon, Sparrow</dd>
+            <dt>Deployed</dt><dd>~90,000+ cameras</dd>
+            <dt>Reach</dt><dd>5,000+ communities</dd>
+            <dt>Volume</dt><dd>20B+ scans / month</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>Cross-state search</strong> — single query, 83,000 cameras</div>
+            <div><strong>NationBuilder for ICE</strong> — local data, federal agency use</div>
+            <div><strong>Racial search terms</strong> — audited and documented by EFF</div>
+          </div>
+        </article>
+
+        <article class="company reveal">
+          <div class="company-cat">Facial Recognition</div>
+          <h3 class="company-name">Clearview AI</h3>
+          <div class="company-sub">New York, NY · Founded 2017 · CEO Hoan Ton-That</div>
+          <div class="company-body">
+            <p>A facial recognition engine built by crawling the public internet — Facebook, Venmo, YouTube, news sites, mugshot galleries — until it holds more than <span class="redact" data-source="ILLINOIS BIPA SETTLEMENT · 2022">30 billion faceprints</span>. Customers have included the FBI, DHS, ICE, and hundreds of local departments, frequently through informal trial accounts. The ACLU's 2020 BIPA lawsuit produced a 2022 nationwide injunction against sales to private businesses and a five-year bar against most Illinois police use.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Product</dt><dd>Face-search engine</dd>
+            <dt>Database</dt><dd>30B+ faceprints</dd>
+            <dt>Status</dt><dd>Injunction in effect</dd>
+            <dt>Used by</dt><dd>FBI · ICE · DHS · LAPD</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>30B photos</strong> scraped without consent</div>
+            <div><strong>Trial accounts</strong> evaded oversight rules at hundreds of agencies</div>
+            <div><strong>Settlement limits</strong> still leave most of the country uncovered</div>
+          </div>
+        </article>
+
+        <article class="company reveal">
+          <div class="company-cat">Doorbell Camera Network</div>
+          <h3 class="company-name">Ring (Amazon)</h3>
+          <div class="company-sub">Santa Monica, CA · Acquired 2018 · Head: Eric Kuhn</div>
+          <div class="company-body">
+            <p>The world's largest civilian camera network — funded by Amazon and pushed door-to-door in neighborhoods across America. Police can request footage directly from residents through the <span class="redact" data-source="THE MARKUP · 2023">Neighbors app</span>, request "alert zones," and receive automated emails flagging "suspicious activity." A Markup audit found more than 30% of posts forwarded to police as "crime alerts" did not describe criminal activity at all.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Product</dt><dd>Doorbells · Neighbors app</dd>
+            <dt>Police partners</dt><dd>2,600+ departments</dd>
+            <dt>Fire partners</dt><dd>~600 departments</dd>
+            <dt>Parent</dt><dd>Amazon.com, Inc.</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>Direct police channel</strong> into private homes</div>
+            <div><strong>"Alert zones"</strong> request footage by street</div>
+            <div><strong>Third-party sharing</strong> with law enforcement without warrants</div>
+          </div>
+        </article>
+
+        <article class="company reveal">
+          <div class="company-cat">ALPR &amp; Evidence Mgmt</div>
+          <h3 class="company-name">Motorola Solutions / Vigilant</h3>
+          <div class="company-sub">Chicago, IL · $445M Vigilant acquisition, 2019</div>
+          <div class="company-body">
+            <p>The second-largest ALPR network in the US, operated via the subsidiary acquired for <span class="redact" data-source="MOTOROLA PRESS RELEASE · 2019">$445 million</span>. Bought alongside a vehicle-location analytics product (LEAR) that lets law enforcement query a national pool of plate reads. Motorola also sells the integrated CommandCentral software stack to police departments — a single console that connects body-camera footage, ALPR reads, 911 records, and analytics in one session.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Subsidiary</dt><dd>Vigilant Solutions</dd>
+            <dt>Deal value</dt><dd>$445M (2019)</dd>
+            <dt>Suite</dt><dd>CommandCentral</dd>
+            <dt>Customers</dt><dd>Federal, state, local police</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>LEAR</strong> national ALPR cross-search</div>
+            <div><strong>CommandCentral</strong> integrated analytics console</div>
+            <div><strong>Records retention</strong> measured in years, not days</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- CAT 2: SYNTHESIS / AI -->
+    <div class="cat">
+      <div class="cat-header reveal">
+        <div class="cat-num">II</div>
+        <div class="cat-title">Synthesis &amp; AI</div>
+        <div class="cat-blurb">Platforms that combine the data, score it, and make decisions on it.</div>
+      </div>
+      <div class="company-grid">
+
+        <article class="company reveal">
+          <div class="company-cat">Data Integration · Targeting</div>
+          <h3 class="company-name">Palantir Technologies</h3>
+          <div class="company-sub">Denver, CO · Founded 2003 · Co-founder Peter Thiel</div>
+          <div class="company-body">
+            <p>The closest thing the US has to a single operating system for immigration enforcement. Its <span class="redact" data-source="CONTRACT DISCLOSURE · APR 2025">$30M ImmigrationOS contract</span>, awarded in April 2025, builds what ICE describes as "near real-time visibility" into individuals self-deporting, with a Targeting and Enforcement Prioritization module ranking who gets picked up. Earlier Gotham deployments at NYPD produced the predictive-policing litigation now used as a template by civil-rights groups across the country.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Products</dt><dd>Gotham · Foundry · ImmigrationOS</dd>
+            <dt>ICE contract</dt><dd>$30M (Apr 2025)</dd>
+            <dt>Runway</dt><dd>Through Sept 2027</dd>
+            <dt>Early funding</dt><dd>Via In-Q-Tel (CIA)</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>Targeting module</strong> prioritizes individuals for arrest</div>
+            <div><strong>Self-deport tracking</strong> as a contract deliverable</div>
+            <div><strong>Brennan Center lawsuit</strong> still constrains NYPD use</div>
+          </div>
+        </article>
+
+        <article class="company reveal">
+          <div class="company-cat">Reports · Body Cams · Weapons</div>
+          <h3 class="company-name">Axon (TASER Intl.)</h3>
+          <div class="company-sub">Scottsdale, AZ · Founded 1993 · CEO Rick Smith</div>
+          <div class="company-body">
+            <p>The dominant supplier of conducted-energy weapons and body-worn cameras in the US, and the operator of Evidence.com — the largest single repository of police video in the country. The newer <span class="redact" data-source="AXON AI · DRAFT ONE">Draft One</span> product uses GPT to draft incident reports from body-cam audio. The original AI draft is not retained, which means no one — not the officer, not the prosecutor, not the defense attorney — can audit what the machine originally said. Prosecutors in King County, WA have already instructed officers not to file AI-drafted reports.</p>
+              <p>In 2022, nine of Axon's own AI Ethics Board members resigned <span class="redact" data-source="AXON AI ETHICS BOARD · 2022">in protest</span> over plans for taser-equipped drones in schools and public spaces.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Weapon</dt><dd>TASER energy weapons</dd>
+            <dt>Camera</dt><dd>Body-worn + in-car</dd>
+            <dt>Cloud</dt><dd>Evidence.com</dd>
+            <dt>AI product</dt><dd>Draft One</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>Draft One</strong> writes reports and forgets what it wrote</div>
+            <div><strong>Evidence.com</strong> is a private police records hoarder</div>
+            <div><strong>9 ethics-board resignations</strong> over weaponized drones</div>
+          </div>
+        </article>
+
+        <article class="company reveal">
+          <div class="company-cat">ISR · Border / Military</div>
+          <h3 class="company-name">Anduril Industries</h3>
+          <div class="company-sub">Costa Mesa, CA · Founded 2017 · Founder Palmer Luckey</div>
+          <div class="company-body">
+            <p>The new prime contractor at the same time as a consumer brand. <span class="redact" data-source="ANDURIL · LATTICE PLATFORM">Lattice</span> fuses data from autonomous surveillance towers, drones, ground sensors and older radar systems into one operating picture. Customers include US Customs and Border Protection, US Air Force, SOCOM, and — under public reporting — ICE.<em>Dual-use</em> is the term the company prefers: the same towers marketed to airports and college campuses have been documented in border zones.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Platform</dt><dd>Lattice OS</dd>
+            <dt>Hardware</dt><dd>Towers · Drones</dd>
+            <dt>Buyer set</dt><dd>DoD · CBP · DHS</dd>
+            <dt>Year founded</dt><dd>2017</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>Autonomous towers</strong> deployed on US soil</div>
+            <div><strong>Counter-UAS</strong> gives military-grade</div>
+            <div><strong>Loop with Palantir</strong> receive, score, target</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- CAT 3: INTERCEPT -->
+    <div class="cat">
+      <div class="cat-header reveal">
+        <div class="cat-num">III</div>
+        <div class="cat-title">Intercept &amp; Device Telemetry</div>
+        <div class="cat-blurb">The layer that listens in. Phones, signals, social streams.</div>
+      </div>
+      <div class="company-grid">
+
+        <article class="company reveal">
+          <div class="company-cat">Cell-site Simulators</div>
+          <h3 class="company-name">L3Harris Technologies</h3>
+          <div class="company-sub">Melbourne, FL · $17B merger July 2019</div>
+          <div class="company-body">
+            <p>Makes the devices police call "Stingrays" — hardware that pretends to be a cell tower and collects identifying data from every phone in a radius. A single deployment can passively collect signals from ten thousand or more phones in a busy area. The company has historically required <span class="redact" data-source="EFF &amp; WALL STREET JOURNAL · FOIA LITIGATION">strict NDAs</span> that prevented local police from disclosing use to defense attorneys, judges, or state legislators. Multiple jurisdictions have been found in contempt for failing to disclose Stingray use in active cases.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Product</dt><dd>Stingray / KingFish</dd>
+            <dt>Parent merger</dt><dd>L3 + Harris ($17B)</dd>
+            <dt>Yield</dt><dd>10,000+ phones / use</dd>
+            <dt>Customers</dt><dd>Federal + local police</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>Dragnet capture</strong> sweeps, not targeted</div>
+            <div><strong>NDA walls</strong> blocked defense disclosure</div>
+            <div><strong>Classified contracts</strong> vs. local prosecutors</div>
+          </div>
+        </article>
+
+        <article class="company reveal">
+          <div class="company-cat">Social Surveillance</div>
+          <h3 class="company-name">Dataminr</h3>
+          <div class="company-sub">New York, NY · Founded 2009</div>
+          <div class="company-body">
+            <p>Scans billions of public social-media posts per day and alerts clients — including roughly half a dozen large US police departments — within minutes of "breaking" events. The company was pressured to <span class="redact" data-source="ACLU OF NORTHERN CALIFORNIA · 2020">terminate a contract with LAPD</span> after disclosure of how the surveillance list was assembled. Independent reporting has found Dataminr alerts used to monitor protest organizers, religious gatherings, and influencers in real time.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Product</dt><dd>First Alert</dd>
+            <dt>Source</dt><dd>Public social streams</dd>
+            <dt>Dropped client</dt><dd>LAPD</dd>
+            <dt>Customers</dt><dd>Police · Corporate</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>Real-time alerts</strong> on public assemblies</div>
+            <div><strong>Risk scoring</strong> of individuals by job</div>
+            <div><strong>No warrants</strong> required, content is "public"</div>
+          </div>
+        </article>
+
+        <article class="company reveal">
+          <div class="company-cat">Data Brokering · Risk Scores</div>
+          <h3 class="company-name">LexisNexis Risk Solutions</h3>
+          <div class="company-sub">Dayton, OH · RELX subsidiary</div>
+          <div class="company-body">
+            <p>Maintains one of the largest commercial aggregations of personal data on US residents — public records, address history, vehicle registrations, license photos, phone numbers, court filings — and sells packaged "risk" scores to law enforcement, insurers, and employers. The company is also a lead vendor in the THREADS-style protocol some ICE units use to build <span class="redact" data-source="GEORGETOWN LAW · CENTER ON PRIVACY &amp; TECH">social-media profile bundles</span> on individuals targeted for removal.</p>
+          </div>
+          <dl class="company-meta">
+            <dt>Product</dt><dd>Accurint · RiskView</dd>
+            <dt>Parent</dt><dd>RELX Group</dd>
+            <dt>Use profile</dt><dd>Police · ICE · Insurers</dd>
+            <dt>Coverage</dt><dd>~280M US adults</dd>
+          </dl>
+          <div class="company-claims">
+            <div><strong>Risk scores</strong> opaque to those scored</div>
+            <div><strong>Address graphs</strong> built from public + bought records</div>
+            <div><strong>No erasure rights</strong> in most states</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COMMON PRACTICES
+     ============================================================ -->
+<section id="practices" aria-labelledby="title-practices">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">03 · What They All Do</div>
+      <h2 class="section-title" id="title-practices">Eight practices the companies share. <em>None require a warrant.</em></h2>
+      <p class="section-lede">
+        Different products. Different buyers. The pattern is consistent enough to call a business model.
+      </p>
+    </div>
+
+    <div class="practice-list">
+
+      <div class="practice reveal">
+        <div class="practice-num">Practice 01</div>
+        <h3>Warrantless bulk querying of historical location data.</h3>
+        <p>Plate reads, cell-site hits, pings and AD-ID bundles are queried retroactively by officers who never obtained, and were never asked to obtain, a warrant. The data is treated as third-party — the Carpenter v. United States line drawn in 2018 has not been extended to most of it.</p>
+        <div class="practice-tags"><span class="practice-tag">Flock</span><span class="practice-tag">Motorola / LEAR</span><span class="practice-tag">LexisNexis</span></div>
+      </div>
+
+      <div class="practice reveal">
+        <div class="practice-num">Practice 02</div>
+        <h3>Single-portal, cross-jurisdictional "national" search.</h3>
+        <p>An officer sits at one workstation, types a plate or face, and pulls results from tens of thousands of cameras or hundreds of millions of records in unrelated states. There is no central warrant check across jurisdictions, because the records are not "in custody."</p>
+        <div class="practice-tags"><span class="practice-tag">Flock</span><span class="practice-tag">Clearview</span><span class="practice-tag">Palantir</span></div>
+      </div>
+
+      <div class="practice reveal">
+        <div class="practice-num">Practice 03</div>
+        <h3>Recording and retention on private infrastructure.</h3>
+        <p>Footage, plate reads, voice, fingerprints, and telemetry live on private servers, in private clouds, under private retention schedules. The agency's FOIA obligation does not automatically travel with the data.</p>
+        <div class="practice-tags"><span class="practice-tag">Axon</span><span class="practice-tag">Ring</span><span class="practice-tag">Anduril</span></div>
+      </div>
+
+      <div class="practice reveal">
+        <div class="practice-num">Practice 04</div>
+        <h3>Secrecy enforced by contract.</h3>
+        <p>Stingray NDAs (L3Harris), "evaluation" trial accounts (Clearview), "integration partner" confidentiality (Flock), "security" exemptions on contract terms (Anduril) — each is a contract clause doing exactly what FOIA would not: hiding the deployment from the public, the press, defense counsel and the courts.</p>
+        <div class="practice-tags"><span class="practice-tag">L3Harris</span><span class="practice-tag">Clearview</span><span class="practice-tag">Flock</span></div>
+      </div>
+
+      <div class="practice reveal">
+        <div class="practice-num">Practice 05</div>
+        <h3>Profiling as a product feature.</h3>
+        <p>"Risk scores" (LexisNexis), "threat scores" (Anduril), "targeting priorities" (Palantir), "the people most likely to" (Palantir × NYPD), "the person who's about to" (Predictive Policing generally). The exact population being scored by any one of them is rarely — if ever — disclosed, audited, or made contestable.</p>
+        <div class="practice-tags"><span class="practice-tag">Palantir</span><span class="practice-tag">LexisNexis</span><span class="practice-tag">Anduril</span></div>
+      </div>
+
+      <div class="practice reveal">
+        <div class="practice-num">Practice 06</div>
+        <h3>Sharing data upward to federal agencies.</h3>
+        <p>Local police departments — county sheriffs, university police, transit police — share their ALPR and camera data with federal partners through the same system. Denver's Flock data, for example, was searched <span class="redact" data-source="DENVER AUDIT LOG DISCLOSURE · 2025">1,400+ times for ICE-driven work</span> between June 2024 and mid-2025, despite Flock's public position that it does not "work with ICE."</p>
+        <div class="practice-tags"><span class="practice-tag">Flock</span><span class="practice-tag">Motorola</span><span class="practice-tag">LexisNexis</span></div>
+      </div>
+
+      <div class="practice reveal">
+        <div class="practice-num">Practice 07</div>
+        <h3>Surveillance of protest and assembly.</h3>
+        <p>Plate-reader searches pegged to demonstrations; social-listening alerts tied to organizers; cell-site simulator sweeps near marches; Ring footage pulled for crowd locations. Lawful, peaceful assembly receives the same treatment as a violent crime scene.</p>
+        <div class="practice-tags"><span class="practice-tag">Flock</span><span class="practice-tag">Dataminr</span><span class="practice-tag">L3Harris</span></div>
+      </div>
+
+      <div class="practice reveal">
+        <div class="practice-num">Practice 08</div>
+        <h3>The contracting city or county is told little.</h3>
+        <p>Vendor presentations routinely omit or downplay capabilities: heat maps that "don't exist," ACLU partnerships that "don't exist," face-matching that "isn't enabled." Each downplayed capability has later been documented. Disclosure gaps are a sales strategy, not a footnote.</p>
+        <div class="practice-tags"><span class="practice-tag">Flock</span><span class="practice-tag">Clearview</span><span class="practice-tag">Axon</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HUMAN IMPACT
+     ============================================================ -->
+<section id="impact" aria-labelledby="title-impact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">04 · Documented Harms</div>
+      <h2 class="section-title" id="title-impact">The price is paid by <em>specific people</em>, not by "the public."</h2>
+      <p class="section-lede">
+        These cases come from disclosures, lawsuits, settlements, and news investigations. They are representative, not exhaustive.
+      </p>
+    </div>
+
+    <div class="impact-grid">
+
+      <article class="impact reveal">
+        <div class="impact-head">
+          <span class="impact-id">Case A</span>
+          <span class="impact-source">EFF · 2025 Atlas</span>
+        </div>
+        <h3>A search field with a slur in it.</h3>
+        <p>EFF's review of <span class="redact" data-source="ELECTRONIC FRONTIER FOUNDATION">access logs</span> from opt-in transparency disclosures showed more than 80 law-enforcement agencies running Flock searches against Romani plate reads with derogatory search terms. Several of the same agencies had earlier refused, on the record, to treat Romani travelers as a distinct investigative class.</p>
+      </article>
+
+      <article class="impact reveal">
+        <div class="impact-head">
+          <span class="impact-id">Case B</span>
+          <span class="impact-source">Denver Audit · 2025</span>
+        </div>
+        <h3>Local data, federal reach.</h3>
+        <p>A Denver Police Department audit revealed that Flock queries made on behalf of ICE ran <strong>1,400+ times</strong> between June 2024 and mid-2025. The original warrant or request basis for those queries — stored in the search-reason field — was most often a generic template. Denver's mayor had previously signed a public statement affirming the city did not participate in federal immigration enforcement.</p>
+      </article>
+
+      <article class="impact reveal">
+        <div class="impact-head">
+          <span class="impact-id">Case C</span>
+          <span class="impact-source">ACLU · Texas 2025</span>
+        </div>
+        <h3>A multi-state hunt for one clinic visit.</h3>
+        <p>County deputies in Texas used the Flock national search across at least six states to identify someone who had obtained abortion care out of state. The search reason field was filed as a generic "death investigation." The person identified was neither dead nor suspected of any crime.</p>
+      </article>
+
+      <article class="impact reveal">
+        <div class="impact-head">
+          <span class="impact-id">Case D</span>
+          <span class="impact-source">US Press Freedom Tracker</span>
+        </div>
+        <h3>A reporter's sources, searched for.</h3>
+        <p>Documented cases of police querying Ring footage and ALPR reads for the movements of journalists covering protests. In at least one case, a journalist was subsequently subpoenaed to identify a confidential source after a search built from doorbell-camera footage had narrowed an event perimeter to a single block.</p>
+      </article>
+
+      <article class="impact reveal">
+        <div class="impact-head">
+          <span class="impact-id">Case E</span>
+          <span class="impact-source">King County, WA Prosecutors</span>
+        </div>
+        <h3>An AI-drafted report that left no AI record.</h3>
+        <p>King County prosecutors have instructed officers not to file reports drafted by Axon's Draft One, citing inability to audit the AI-generated original. Officers elsewhere have continued to file them — meaning the same incident can produce a court exhibit in one county and a sealed AI black box in another.</p>
+      </article>
+
+      <article class="impact reveal">
+        <div class="impact-head">
+          <span class="impact-id">Case F</span>
+          <span class="impact-source">Baltimore Stingray Disclosure</span>
+        </div>
+        <h3>The trial with a redaction at the bench.</h3>
+        <p>Several US jurisdictions — including Baltimore — have been found in contempt or sanctioned for failing to disclose L3Harris Stingray use to defense counsel in active cases. In one public filing, the entire description of the technology was redacted as "law-enforcement sensitive."</p>
+      </article>
+
+      <article class="impact reveal">
+        <div class="impact-head">
+          <span class="impact-id">Case G</span>
+          <span class="impact-source">ACLU of Illinois · May 2020</span>
+        </div>
+        <h3>30 billion faces, none of them consenting.</h3>
+        <p>The eventual 2022 injunction against Clearview AI was rooted in the Illinois Biometric Information Privacy Act, which requires notice and consent before collection of biometric identifiers. The scope of the settlement — barring sales to most private businesses nationwide and to Illinois police for five years — implicitly confirms the size of the prior non-consensual scrape.</p>
+      </article>
+
+      <article class="impact reveal">
+        <div class="impact-head">
+          <span class="impact-id">Case H</span>
+          <span class="impact-source">Oshkosh, WI · Apr 2026</span>
+        </div>
+        <h3>An honest sale pitch and a city that read the manual.</h3>
+        <p>Flock representatives told the Oshkosh city council that the system did not produce heat maps of vehicle movement. The next day, council staff produced heat maps from the same data and the contract was revoked. The pattern — vendor claims vs. checked behavior — has been reported in <span class="redact" data-source="MULTIPLE CITIES · 2024–2026">at least a dozen other municipalities</span>.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LEGAL FRAMEWORK
+     ============================================================ -->
+<section id="legal" aria-labelledby="title-legal">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow light">05 · The Law, Where It Stands</div>
+      <h2 class="section-title" id="title-legal">Why these practices already collide with the Constitution — <em>and why the courts are catching up slowly.</em></h2>
+      <p class="section-lede">
+        Some of these questions have a clean answer and a clean ruling. Some are unresolved gray zones being tested case-by-case. The honest framing matters: not every practice is illegal yet. Almost none of them were subject to a thoughtful public debate before they were deployed.
+      </p>
+    </div>
+
+    <div class="law-grid">
+
+      <div class="law reveal">
+        <div class="law-cite">U.S. Const. amend. IV</div>
+        <h3>Unreasonable searches and seizures.</h3>
+        <div class="law-body">
+          <p>The Fourth Amendment's core promise is warrant-or-probable-cause for a search. The <span class="redact" data-source="Carpenter v. United States (2018)">Carpenter decision</span> tightened Third-Party Doctrine for cell-site location information, requiring a warrant. Most ALPR data, social-media aggregation, and biometric lookups sit in an adjacent gray zone that <strong>Carpenter anticipated but did not decide</strong>.</p>
+        </div>
+        <div class="law-status unsettled">Unsettled · Carpenter line extending</div>
+      </div>
+
+      <div class="law reveal">
+        <div class="law-cite">U.S. Const. amend. I</div>
+        <h3>Freedom of speech and assembly.</h3>
+        <div class="law-body">
+          <p>Targeted surveillance of protests, journalists, religious gatherings, and political donors produces a <strong>well-documented chilling effect</strong> on speech and assembly — even where individual prosecutions do not follow. Plaintiffs have built viable First Amendment cases around protest surveillance in <span class="redact" data-source="Multiple federal filings · 2020–2025">at least four circuits</span>.</p>
+        </div>
+        <div class="law-status unsettled">Active litigation in multiple circuits</div>
+      </div>
+
+      <div class="law reveal">
+        <div class="law-cite">U.S. Const. amend. XIV</div>
+        <h3>Equal protection under law.</h3>
+        <div class="law-body">
+          <p>Algorithmic targeting (Palantir), racial search terms (Flock), and "gang" databases (often fed by LexisNexis and Motorola tools) have been proven to <span class="redact" data-source="UCLA CENTER FOR RACE &amp; JUSTICE">disproportionately flag Black and Latino residents</span>. Equal-protection challenges have succeeded in vacating individual convictions; structural challenges remain open.</p>
+        </div>
+        <div class="law-status violated">Pattern documented, structural remedy open</div>
+      </div>
+
+      <div class="law reveal">
+        <div class="law-cite">740 ILCS 14 (BIPA)</div>
+        <h3>Illinois Biometric Information Privacy Act.</h3>
+        <div class="law-body">
+          <p>The strongest biometric statute in the country. Required written notice and consent before collection of faceprints, fingerprints, voiceprints. Produced the only durable settlement against Clearview AI; spinoff cases against <span class="redact" data-source="Privacy class actions · 2022–2025">Google, Meta, and TikTok</span> are still active.</p>
+        </div>
+        <div class="law-status violated" style="color:#c89b3c">Limited reach · IL only</div>
+      </div>
+
+      <div class="law reveal">
+        <div class="law-cite">State Sunshine Acts (varies)</div>
+        <h3>Public records and procurement law.</h3>
+        <div class="law-body">
+          <p>When procurement records are public and contract terms are posted, accountability works. Many states exempt "trade secret" and "security" terms — exemptions that <span class="redact" data-source="R Street · Transparency Working Group">these vendors exploit aggressively</span>. State AGs have begun suing over masked terms.</p>
+        </div>
+        <div class="law-status violated">Mixed; varies state by state</div>
+      </div>
+
+      <div class="law reveal">
+        <div class="law-cite">FOIA · 5 U.S.C. § 552</div>
+        <h3>Federal sunshine where it can reach.</h3>
+        <div class="law-body">
+          <p>FOIA reaches <em>agency</em> records. When those records move into private vendor hands, the obligation generally does not — unless a federal contract clause says otherwise. The ACLU, MuckRock, and the EFF have been litigating the precise boundary for the better part of a decade.</p>
+        </div>
+        <div class="law-status unsettled">Reach narrowing with privatization</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TIMELINE / GOVERNMENT COMPLICITY
+     ============================================================ -->
+<section id="timeline" aria-labelledby="title-timeline">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">06 · Government Complicity, In Order</div>
+      <h2 class="section-title" id="title-timeline">The federal apparatus has <em>signed the contracts</em> the courts are still catching up to.</h2>
+      <p class="section-lede">
+        The headline for this section is not that surveillance technology exists. It is that the United States government, across administrations, has paid for it, protected it from disclosure, and given it to agencies without the warrant or oversight structure that usually accompanies a search.
+      </p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">2003 · In-Q-Tel founding capital</div>
+        <div class="tl-title">CIA's venture arm funds Palantir.</div>
+        <div class="tl-body">Palantir launches with early-stage funding from In-Q-Tel, the CIA's not-for-profit investment arm. The company thereafter develops data-mining products for defense and intelligence clients as a default market.</div>
+        <div class="tl-tag">Founding capital · CIA / DoD relationship</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2011–2017 · NYPD predictive policing</div>
+        <div class="tl-title">Palantir is embedded in NYPD's Domain Awareness System.</div>
+        <div class="tl-body">The Brennan Center sues for disclosure. The case becomes the foundational public-record fight over algorithmic policing in a US city.</div>
+        <div class="tl-tag">NYPD · Brennan Center</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2018 · Amazon acquires Ring.</div>
+        <div class="tl-title">The biggest consumer camera network merges with the biggest cloud company.</div>
+        <div class="tl-body">By 2023, The Markup documents 2,600+ police-department partnerships. Each one creates a direct, warrantless channel from a consumer's front door to a police workstation.</div>
+        <div class="tl-tag">Doorbell cam · Police portal</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2020 · ACLU v. Clearview AI</div>
+        <div class="tl-title">A lawsuit forces the only public reckoning on facial-recognition scraping.</div>
+        <div class="tl-body">Filed under Illinois BIPA, the suit produces a 2022 settlement barring most private sales of the database and limiting Illinois police use for five years. Most of the country remains uncovered.</div>
+        <div class="tl-tag">BIPA · Injunction</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2022 · Axon ethics-board resignation</div>
+        <div class="tl-title">Nine members quit in protest over taser-armed drones.</div>
+        <div class="tl-body">The resignation letter cites a refusal to publish independent safety testing and to subject the products to outside review. The board had been a public-facing ethics effort; its failure became its own case study.</div>
+        <div class="tl-tag">AI governance · Failure mode</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">April 2025 · Palantir ImmigrationOS</div>
+        <div class="tl-title">A $30 million contract for "near real-time visibility" into people self-deporting.</div>
+        <div class="tl-body">The contract also includes a Targeting and Enforcement Prioritization module. ICE describes its purpose as prioritizing individuals for apprehension on the basis of category, history, and recency.</div>
+        <div class="tl-tag">ICE · Targeting module</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2025 · Carpenter-type litigation expands</div>
+        <div class="tl-title">Trial courts begin applying Carpenter protections to ALPR data.</div>
+        <div class="tl-body">ACLU and EFF litigation against San Jose, CA pushes the Carpenter line into license-plate records. Several trial-court rulings apply the warrant requirement retrospectively at the motion-to-suppress stage.</div>
+        <div class="tl-tag">Carpenter line · San Jose</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2026 · Federal contracting expansion</div>
+        <div class="tl-title">Anduril and L3Harris expand Lattice &amp; Stingray contracts at DHS and CBP.</div>
+        <div class="tl-body">Public reporting suggests a meaningful re-orientation of procurement toward integrated towers + intercept products. Disclosure of contract terms continues to rely on litigation rather than routine FOIA.</div>
+        <div class="tl-tag">DHS · CBP · Integrated towers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     THE PATTERN
+     ============================================================ -->
+<section id="pattern" aria-labelledby="title-pattern">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">07 · The Pattern</div>
+      <h2 class="section-title" id="title-pattern">What the <em>cumulative record</em> looks like, read out loud.</h2>
+      <p class="section-lede">
+        The pages above are a procurement record. Each item links to a court filing, a disclosure, or an audit log. Taken individually the record describes companies and contracts. Taken together and read back to the same person, the record describes the architecture that has, in other places and in other decades, been called by its name — the architecture of a surveillance state.
+      </p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">How to read the table below</div>
+      <div class="callout-body">
+        The left column is <strong>a description of how authoritarian surveillance states have historically operated</strong> at their signature convergent features. The right column is what <strong>documents on the public record show the United States now has</strong>, including items cited elsewhere in this dossier. We are not arguing that each row is identical. We are arguing that the shape of the two columns, end to end, is similar enough that the constitutional order this country claims to hold cannot be the result of building that shape by accident.
+      </div>
+    </div>
+
+    <div class="parallel-grid reveal">
+      <div class="parallel-head">
+        <div class="parallel-head-l">How authoritarian surveillance stacks operate</div>
+        <div class="parallel-head-r">What this dossier documents, on the public record</div>
+      </div>
+
+      <div class="parallel-row">
+        <div class="parallel-l">A single comprehensive file is built on every resident — continuously, by whichever apparatus has capacity.</div>
+        <div class="parallel-r">20B+ plate reads per month + 30B scraped faceprints + LexisNexis address graphs + Stingray CDRs. A continuous file is being assembled, refreshed and sold to whichever agency agrees to the procurement record.</div>
+      </div>
+
+      <div class="parallel-row">
+        <div class="parallel-l">Multiple agencies share data through a single system, with no warrant check at any boundary.</div>
+        <div class="parallel-r">A single officer query reaches 83,000 cameras across 49 states. Flock data is shared upward to ICE with no warrant check at the city line — Denver's audit logged 1,400+ ICE-driven queries downstream of one local MOU.</div>
+      </div>
+
+      <div class="parallel-row">
+        <div class="parallel-l">Risk or threat scores produce detention, removal, or restriction of movement.</div>
+        <div class="parallel-r">Palantir ImmigrationOS has a Targeting and Enforcement Prioritization module. ICE describes its purpose as "near real-time visibility" into people on the removal path — awarded as a $30M federal contract through September 2027.</div>
+      </div>
+
+      <div class="parallel-row">
+        <div class="parallel-l">Dissenters, journalists, religious gatherings, and ethnic minorities get anomalous, treatment-flipping attention.</div>
+        <div class="parallel-r">EFF audit: 80+ agencies running Flock searches with racial slurs and Romani keywords. Dataminr alerts tied to protest organizers in real time. Ring footage narrowed a perimeter for subpoena of a journalist's confidential source.</div>
+      </div>
+
+      <div class="parallel-row">
+        <div class="parallel-l">The system's existence is hidden from public oversight through contract clauses, NDAs, or classified status.</div>
+        <div class="parallel-r">L3Harris NDAs blocked disclosure of Stingray use to defense counsel. Clearview "trial accounts" were structured to defer reporting obligations. Multiple jurisdictions have been sanctioned for failing to disclose in active criminal cases.</div>
+      </div>
+
+      <div class="parallel-row">
+        <div class="parallel-l">A sanction against an individual is possible without a court order — by flag, score, or platform action.</div>
+        <div class="parallel-r">A deputy's generic "investigation" search-reason field gave a multi-state Flock query access to a patient's location history in an abortion case. Axon's Draft One produces a police report — and some prosecutor's offices already refuse to file AI drafts on this ground alone.</div>
+      </div>
+
+      <div class="parallel-row">
+        <div class="parallel-l">Public skepticism is shifted, after the fact, onto "national security" or "public safety" grounds, and the underlying procurement is already committed.</div>
+        <div class="parallel-r">Vendor pitches to city councils are recorded in the minutes; the capabilities they downplayed are documented later. Agencies that purchased the systems later published post-hoc policy guidance defining permissible use — drawing the boundaries of a system already deployed.</div>
+      </div>
+    </div>
+
+    <div class="conclusion reveal">
+      <div class="conclusion-label">The Conclusion, Stated Plainly</div>
+      <div class="conclusion-body">
+        <p>None of these items, on its own, is "the thing." The American constitutional design begins with the words <em>We the People</em>, and the running question of US constitutional law has always been whether the structure can hold against the slow accretion of small instruments of power. The pattern on this page is the modern version of that question.</p>
+        <p>This is not an indictment of any one firm. It is a reading of the procurement record. The cumulative architecture — built by independent contractors, paid for by independent agencies, hidden by independent clauses — does not require a single authoritarian moment. It only requires the absence of the warrants that were designed to interrupt it.</p>
+        <p>The two sections that follow are the answer on the public's side of the table: file the FOIA request, draft the bill, support the litigation, and treat this procurement record the way a constitutional society is supposed to treat a procurement record — as something the public has standing to read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOIA GENERATOR
+     ============================================================ -->
+<section id="foia" aria-labelledby="title-foia">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">08 · A Tool</div>
+      <h2 class="section-title" id="title-foia">Generate a FOIA request your local police department <em>can't ignore</em>.</h2>
+      <p class="section-lede">
+        Fill in the form. Copy the output. Send it by email and certified mail to the records custodian of your city or county. Most states have a public-records-law equivalent that the agency will be legally required to answer. If they refuse, that refusal itself becomes a record.
+      </p>
+    </div>
+
+    <div class="foia reveal">
+      <div class="foia-grid">
+
+        <form id="foiaForm">
+          <h3>Request parameters</h3>
+          <p>Poll the public side first. The request works whether or not you've checked — the goal is to put the procurement on the record. If you don't know a vendor name, leave the field on "Any vendor."</p>
+
+          <div class="field">
+            <label for="agency">Records Custodian / Police Department Agency</label>
+            <input id="agency" type="text" autocomplete="organization" placeholder="e.g. Records Custodian, City of Madison Police Department" />
+          </div>
+
+          <div class="field">
+            <label for="city">City / County / State</label>
+            <input id="city" type="text" autocomplete="address-level2" placeholder="e.g. Madison, Dane County, Wisconsin" />
+          </div>
+
+          <div class="field">
+            <label for="vendor">Vendor of Interest (optional)</label>
+            <select id="vendor">
+              <option value="any">Any vendor in the dossier</option>
+              <option value="flock">Flock Safety</option>
+              <option value="axon">Axon</option>
+              <option value="palantir">Palantir</option>
+              <option value="clearview">Clearview AI</option>
+              <option value="ring">Ring / Amazon</option>
+              <option value="motorola">Motorola Solutions / Vigilant</option>
+              <option value="anduril">Anduril Industries</option>
+              <option value="l3harris">L3Harris Technologies</option>
+              <option value="dataminr">Dataminr</option>
+              <option value="lexis">LexisNexis Risk Solutions</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="years">Time Period (years back)</label>
+            <input id="years" type="text" inputmode="numeric" autocomplete="off" value="5" />
+          </div>
+
+          <div class="field">
+            <label for="name">Your Name &amp; Email</label>
+            <input id="name" type="text" autocomplete="off" placeholder="e.g. Jane Doe · janedoe@example.com" />
+          </div>
+
+          <div class="field">
+            <label for="custom">Optional add-on (extra records you specifically want)</label>
+            <textarea id="custom" autocomplete="off" placeholder="e.g. Any audit logs of federal-agency access, including ICE, CBP, or DHS."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" type="submit" id="generate">Generate Request</button>
+            <button class="btn secondary" type="button" id="loadDemo">Load Example</button>
+          </div>
+        </form>
+
+          <div class="output-actions" id="outputActions">
+            <button class="btn" type="button" id="copyBtn">Copy to Clipboard</button>
+            <button class="btn secondary" type="button" id="downloadBtn">Download .txt</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>The output</h3>
+          <p>The text on the right is the actual request you can send. It is built from public-records-law templates that have worked in FOIA suits against the firms named above. Read the whole thing before sending; subtle changes to local law sometimes warrant a small rewrite.</p>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#807a72;letter-spacing:.16em;text-transform:uppercase;margin-top:18px">Generated output</div>
+          <div class="output" id="output">// Click "Generate Request" or "Load Example" to begin.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TAKE ACTION
+     ============================================================ -->
+<section id="action" aria-labelledby="title-action">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">09 · What To Do With This</div>
+      <h2 class="section-title" id="title-action">The dossier is useless <em>unless you do something with it.</em></h2>
+      <p class="section-lede">
+        Three tracks. Pick the one that fits your time and your situation.
+      </p>
+    </div>
+
+    <div class="action-grid">
+
+      <article class="action reveal">
+        <div class="action-num">Track 01 · Public Records</div>
+        <h3>File FOIA / public-records requests.</h3>
+        <p>Use the generator above. Ask for contracts, audit logs, training materials, retention schedules, and federal-agency access logs. Make the response — including refusals — itself a record.</p>
+        <a class="btn" href="#foia">Open Generator</a>
+      </article>
+
+      <article class="action reveal">
+        <div class="action-num">Track 02 · Legislation</div>
+        <h3>Push for a warrant or moratorium bill.</h3>
+        <p>Bills on ALPR limits, biometric consent, procurement transparency, and Stingray disclosure have all passed at the state level and reappeared federally. Find your rep, ask them to co-sponsor. A short, calibrated message carries further than a long one.</p>
+        <a class="btn secondary" href="https://www.eff.org/" target="_blank" rel="noopener">EFF Action Center →</a>
+      </article>
+
+      <article class="action reveal">
+        <div class="action-num">Track 03 · Litigation</div>
+        <h3>Support the organizations that are in court.</h3>
+        <p>ACLU, EFF, Brennan Center, and the Center on Privacy &amp; Technology at Georgetown have open matters against nearly every firm in this dossier. Their discovery is what produced most of the facts above.</p>
+        <a class="btn secondary" href="https://www.aclu.org/" target="_blank" rel="noopener">Support ACLU →</a>
+      </article>
+
+    </div>
+
+    <div class="orgs reveal">
+      <div class="org"><div class="name">ACLU</div><div class="focus">Litigation · State advocacy</div></div>
+      <div class="org"><div class="name">EFF</div><div class="focus">Atlas of Surveillance · FOIA</div></div>
+      <div class="org"><div class="name">Brennan Center</div><div class="focus">Algorithmic accountability</div></div>
+      <div class="org"><div class="name">Georgetown · CPT</div><div class="focus">ICE tech / data brokers</div></div>
+      <div class="org"><div class="name">UCLA · CRJ</div><div class="focus">Racial impact analytics</div></div>
+      <div class="org"><div class="name">The Markup</div><div class="focus">Investigative tech reporting</div></div>
+      <div class="org"><div class="name">MuckRock</div><div class="focus">Records infrastructure</div></div>
+      <div class="org"><div class="name">Woodhull Freedom Fdn</div><div class="focus">Protest surveillance</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     FOOTER / SOURCES
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">The Surveillance Stack</div>
+        <div class="foot-tag">An open, plainly sourced archive of how private surveillance infrastructure weaves through American policing and federal enforcement. Not affiliated with any vendor or agency named.</div>
+      </div>
+      <div class="sources">
+        <h4>Sources Cited</h4>
+        <ul class="sources-list">
+          <li><a href="https://www.eff.org/" target="_blank" rel="noopener">EFF — Atlas of Surveillance (2025)</a></li>
+          <li><a href="https://www.aclu.org/" target="_blank" rel="noopener">ACLU v. Clearview AI (2020–2022)</a></li>
+          <li><a href="https://www.aclu.org/" target="_blank" rel="noopener">ACLU v. San Jose (ALPR litigation)</a></li>
+          <li><a href="https://themarkup.org/" target="_blank" rel="noopener">The Markup — Ring / Neighbors (2023)</a></li>
+          <li><a href="https://www.brennancenter.org/" target="_blank" rel="noopener">Brennan Center — NYPD predictive policing</a></li>
+          <li><a href="https://law.georgetown.edu/" target="_blank" rel="noopener">Georgetown CPT — ICE tech investigations</a></li>
+          <li><a href="https://www.muckrock.com/" target="_blank" rel="noopener">MuckRock — Public records infrastructure</a></li>
+          <li><a href="https://www.uspressfreedomtracker.com/" target="_blank" rel="noopener">US Press Freedom Tracker</a></li>
+          <li><a href="https://www.supremecourt.gov/" target="_blank" rel="noopener">Carpenter v. United States, 138 S. Ct. 2206 (2018)</a></li>
+          <li><a href="https://www.supremecourt.gov/" target="_blank" rel="noopener">Smith v. Maryland, 442 U.S. 735 (1979)</a></li>
+          <li><a href="https://www.ilga.gov/" target="_blank" rel="noopener">Illinois Biometric Information Privacy Act (740 ILCS 14)</a></li>
+          <li><a href="https://www.usaspending.gov/" target="_blank" rel="noopener">USAspending — Palantir ImmigrationOS award</a></li>
+          <li><a href="https://www.axios.com/" target="_blank" rel="noopener">Axon AI Ethics Board — resignation letter (2022)</a></li>
+          <li><a href="https://investors.motorolasolutions.com/" target="_blank" rel="noopener">Motorola Solutions — Vigilant acquisition (2019)</a></li>
+          <li><a href="https://www.l3harris.com/" target="_blank" rel="noopener">L3Harris — Stingray FOIA disclosures</a></li>
+          <li><a href="https://foxglove.org/" target="_blank" rel="noopener">Press freedom litigation — Foxglove / The Hypatia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© The Surveillance Stack · Open public-interest dossier</span>
+      <span>Last revised · <span id="today"></span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JS
+     ============================================================ -->
+<script>
+(()=>{
+'use strict';
+const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ----- date used for the footer "last revised" stamp (long form) and the JSON-LD datePublished/dateModified (ISO form). Computed once, used twice. ----- */
+const todayEl = document.getElementById('today');
+const schemaEl = document.getElementById('schemaDoc');
+if (todayEl || schemaEl) {
+  const today = new Date();
+  const todayIso = today.toISOString().slice(0, 10);
+  if (todayEl) todayEl.textContent = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  if (schemaEl) {
+    try {
+      const obj = JSON.parse(schemaEl.textContent);
+      obj.datePublished = todayIso;
+      obj.dateModified = todayIso;
+      schemaEl.textContent = JSON.stringify(obj);
+    } catch (e) { /* schema parse failed; static dates remain in place */ }
+  }
+}
+
+/* ----- reveal-on-scroll (instant under prefers-reduced-motion) ----- */
+const revealEls = document.querySelectorAll('.reveal');
+if (revealEls.length) {
+  if (prefersReduced) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+    revealEls.forEach(el=>io.observe(el));
+  }
+}
+
+/* ----- numeric counters (instant under prefers-reduced-motion) ----- */
+const counters = document.querySelectorAll('.stat-num[data-count]');
+if (counters.length) {
+  const easeOut = (t)=>1 - Math.pow(1-t,3);
+  const fmt = (n, suf='')=>n.toLocaleString('en-US') + suf;
+  const setFinal = (el)=>{ el.textContent = fmt(parseInt(el.dataset.count,10), el.dataset.suffix||''); };
+
+  function animateCounter(el){
+    if (prefersReduced){ setFinal(el); return; }
+    const target = parseInt(el.dataset.count,10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    const start = performance.now();
+    (function frame(now){
+      const p = Math.min(1,(now-start)/duration);
+      el.textContent = fmt(Math.floor(target * easeOut(p)), suffix);
+      if (p < 1) requestAnimationFrame(frame);
+      else setFinal(el);
+    })(performance.now());
+  }
+
+  if (prefersReduced){
+    counters.forEach(setFinal);
+  } else {
+    const cio = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ animateCounter(e.target); cio.unobserve(e.target);}
+      });
+    },{threshold:.4});
+    counters.forEach(el=>cio.observe(el));
+  }
+}
+
+/* ----- FOIA generator ----- */
+const $ = id => document.getElementById(id);
+
+function build(){
+  const agency = $('agency').value.trim() || '[Records Custodian Agency Name]';
+  const city   = $('city').value.trim()   || '[City, County, State]';
+  const years  = $('years').value.trim()  || '5';
+  const vendorRaw = $('vendor').value;
+  const vendorMap = {
+    any:'Flock Safety, Axon Enterprise, Palantir Technologies, Clearview AI, Ring/Amazon, Motorola Solutions (including Vigilant Solutions), Anduril Industries, L3Harris Technologies, Dataminr, and LexisNexis Risk Solutions',
+    flock:'Flock Safety',
+    axon:'Axon Enterprise (formerly TASER International), including its Evidence.com service and Draft One AI product',
+    palantir:'Palantir Technologies, including the Gotham platform and any ICE ImmigrationOS or related contracts',
+    clearview:'Clearview AI, including any trial, evaluation, or contract account',
+    ring:'Ring/Amazon (Neighbors app, doorbell cameras, and any "Alert Zone" or police-request portal)',
+    motorola:'Motorola Solutions, including Vigilant Solutions, LEAR, and the CommandCentral suite',
+    anduril:'Anduril Industries, including the Lattice operating system and any autonomous surveillance towers',
+    l3harris:'L3Harris Technologies, including any cell-site simulator (Stingray, KingFish, AmberJack, or successor product)',
+    dataminr:'Dataminr, including any first-alert or social-listening product',
+    lexis:'LexisNexis Risk Solutions, including Accurint, RiskView, or any bundled social-media profile product'
+  };
+  const vendor = vendorMap[vendorRaw];
+  const name   = $('name').value.trim() || '[Your Full Name · your.email@example.com]';
+  const custom = $('custom').value.trim();
+
+  const today = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+
+  return `Dear ${agency},
+
+Pursuant to the applicable state public-records law and the federal Freedom of Information Act where it applies, I am requesting the following records held by your agency:
+
+1. All current and prior procurement contracts, task orders, statements of work, and amendments between ${city} and ${vendor}, including any "integration," "evaluation," "pilot," or "trial" agreement entered in the last ${years} years.
+
+2. All records describing what the product, service, or platform is used for, including audit logs of searches, queries, or lookups performed for or on behalf of any federal agency — including the Department of Homeland Security, U.S. Immigration and Customs Enforcement (ICE), U.S. Customs and Border Protection (CBP), the Federal Bureau of Investigation (FBI), the Drug Enforcement Administration (DEA), or the Defense Department.
+
+3. All records describing data retention, sharing with third parties, and the legal authority under which such sharing is performed.
+
+4. All training materials, departmental policies, and standard operating procedures covering the use of the product, including any internal guidance on First Amendment–protected activity, immigrant communities, religious assemblies, journalists, and minors.
+
+5. All disclosure or non-disclosure agreements, including those signed with the vendor, that bear on whether the agency has been permitted or required to limit public discussion of the product.
+
+${custom ? '6. In addition, I specifically request: ' + custom + '\n\n' : ''}If any portion of this request is denied, please cite the specific statutory exemption with sufficient detail to permit a meaningful challenge. If responsive records exist in electronic form, I prefer production in that form to reduce copying costs.
+
+This request is made in the public interest and at no commercial purpose. I am prepared to pay reasonable duplication costs in advance upon your written estimate. If the estimated cost exceeds the customary threshold for fee waivers in your jurisdiction, please apply the fee-waver standard that applies to requests benefiting the public understanding of government operations.
+
+I look forward to your response within the statutory time period.
+
+Sincerely,
+${name}
+Date: ${today}
+`;
+}
+
+$('foiaForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  $('output').textContent = build();
+  $('output').classList.add('visible');
+  $('outputActions').classList.add('visible');
+  $('output').scrollTop = 0;
+});
+$('loadDemo').addEventListener('click', ()=>{
+  $('agency').value = 'Records Custodian, Madison Police Department';
+  $('city').value   = 'Madison, Dane County, Wisconsin';
+  $('vendor').value = 'flock';
+  $('years').value  = '5';
+  $('name').value   = 'Jane Doe · janedoe@example.com';
+  $('custom').value = 'Any audit logs of federal-agency access, including ICE, CBP, and DHS, between June 2024 and the present.';
+  $('output').textContent = build();
+  $('output').classList.add('visible');
+  $('outputActions').classList.add('visible');
+});
+$('copyBtn').addEventListener('click', async ()=>{
+  try {
+    await navigator.clipboard.writeText($('output').textContent);
+    const btn = $('copyBtn');
+    const old = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(()=>btn.textContent = old, 1400);
+  } catch(e){
+    $('output').select();
+    document.execCommand('copy');
+  }
+});
+$('downloadBtn').addEventListener('click', ()=>{
+  const text = $('output').textContent;
+  const blob = new Blob([text],{type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'public-records-request.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+});
+})();
+</script>
+</body>
+</html>
