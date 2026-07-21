@@ -275,7 +275,7 @@ h2.section-title em{font-style:italic;color:#BA1C21}
   transition:background .3s;
 }
 .company:hover{background:#101013}
-/* When a 2-col company-grid ends with a single card on its own row (3-card categories), let that card span both columns so no empty grid cell is exposed. Mobile (1fr) doesn't need this since every row is itself a single column. */
+/* Span any orphan card across both columns so no empty grid cell is exposed. */
 .company-grid .company:last-child:nth-child(odd){grid-column:1/-1}
 @media(max-width:760px){.company-grid{grid-template-columns:1fr}}
 .company-cat{
