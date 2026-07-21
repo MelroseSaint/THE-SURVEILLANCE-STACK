@@ -35,6 +35,9 @@ dist/
 build/
 out/
 
+# Local-only asset tooling (Pillow rasterizer for favicon PNG fallbacks)
+/.tools/
+
 # Local environment overrides
 .env
 .env.local
